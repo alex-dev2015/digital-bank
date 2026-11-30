@@ -1,0 +1,26 @@
+services:
+
+  customer-db:
+    image: postgres:16-alpine
+    container_name: digital-bank-customer-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: customer_db
+      POSTGRES_USER: ${CUSTOMER_DB_USER:-digitalbank}
+      POSTGRES_PASSWORD: ${CUSTOMER_DB_PASSWORD}
+
+    ports:
+      - "127.0.0.1:5433:5432"
+
+    volumes:
+      - customer_db_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${CUSTOMER_DB_USER:-digitalbank} -d customer_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  customer_db_data:
