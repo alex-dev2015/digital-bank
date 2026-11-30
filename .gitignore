@@ -1,6 +1,11 @@
 # Compiled class file
 *.class
 
+services/customer-service/.env
+.idea/
+*.iml
+target/
+
 # Log file
 *.log
 
