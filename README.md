@@ -131,7 +131,7 @@ O Maven Wrapper permite executar o projeto sem instalar Maven globalmente. Na pr
 Substitua `SEU_USUARIO` pelo usuário ou organização responsável pelo repositório no GitHub.
 
 ```bash
-git clone https://github.com/SEU_USUARIO/digital-bank.git
+git clone https://github.com/alex-dev2015/digital-bank.git
 cd digital-bank
 ```
 
